@@ -1,9 +1,9 @@
 export interface Book {
-  id: number;
+  id: string;
   title: string;
   description?: string;
   authors?: string;
-  favorite?: boolean;
+  favorite?: string;
   fileCover?: string;
   fileName?: string;
 }

@@ -1,9 +1,26 @@
+import { injectable } from 'inversify';
 import { Book } from '../interfaces/Book';
+import { BookModel } from '../models/Book';
 
-export abstract class BooksRepository {
-  abstract createBook(book: Book): void;
-  abstract getBook(id: number): Book | null;
-  abstract getBooks(): Book[];
-  abstract updateBook(id: number, updatedBook: Book): void;
-  abstract deleteBook(id: number): void;
+@injectable()
+export class BooksRepository {
+  async createBook(book: Book): Promise<void> {
+    await BookModel.create(book);
+  }
+
+  async getBook(id: string): Promise<Book | null> {
+    return BookModel.findOne({ id }).lean();
+  }
+
+  async getBooks(): Promise<Book[]> {
+    return BookModel.find().lean();
+  }
+
+  async updateBook(id: string, updatedBook: Book): Promise<void> {
+    await BookModel.updateOne({ id }, updatedBook);
+  }
+
+  async deleteBook(id: string): Promise<void> {
+    await BookModel.deleteOne({ id });
+  }
 }
